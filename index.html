@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>iPhone Cinema TV</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle,#1c1c2e,#0f0f1a);
+    font-family:Arial;
+}
+
+/* ===== TV KIỂU IPHONE ===== */
+.tv{
+    width:420px;
+    height:740px;
+    background:#000;
+    border-radius:45px;
+    border:6px solid #2c2c2c;
+    box-shadow:0 0 30px rgba(0,0,0,0.7);
+    position:relative;
+    overflow:hidden;
+}
+
+/* màn hình */
+.screen{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* GIF */
+.screen img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* back */
+.back{
+    position:absolute;
+    top:12px;
+    left:12px;
+    background:#00000088;
+    padding:8px 10px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:12px;
+    z-index:10;
+}
+
+/* ===== NÚT DƯỚI ===== */
+.menu{
+    margin-top:18px;
+    display:flex;
+    gap:25px;
+}
+
+.box{
+    padding:10px 16px;
+    background:#ffcc00;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:14px;
+}
+
+.sub{
+    display:none;
+    margin-top:8px;
+    flex-direction:column;
+    gap:8px;
+    align-items:center;
+}
+
+/* ===== KHÁN GIẢ ===== */
+.audience{
+    margin-top:12px;
+    text-align:center;
+    font-size:18px;
+    line-height:1.4;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TV -->
+<div class="tv">
+
+    <div class="screen" id="menu">
+        <h3>Chọn chủ đề 👇</h3>
+    </div>
+
+    <div class="screen" id="view" style="display:none;">
+        <div class="back" onclick="back()">⬅</div>
+        <img id="gif">
+    </div>
+
+</div>
+
+<!-- NÚT -->
+<div class="menu">
+
+    <div>
+        <div class="box" onclick="toggle('happySub')">Happy</div>
+        <div class="sub" id="happySub">
+            <div class="box" onclick="show('chuot')">Chuột</div>
+            <div class="box" onclick="show('meo')">Cat</div>
+        </div>
+    </div>
+
+    <div>
+        <div class="box" onclick="toggle('cuteSub')">Cute</div>
+        <div class="sub" id="cuteSub">
+            <div class="box" onclick="show('pc')">PC</div>
+            <div class="box" onclick="show('sleep')">Ngủ</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- KHÁN GIẢ 15 CON -->
+<div class="audience">
+    🐧🍿 🐧🍿 🐧🍿 🐧🍿 🐧🍿<br>
+    🐧🍿 🐧🍿 🐧🍿 🐧🍿 🐧🍿<br>
+    🐧🍿 🐧🍿 🐧🍿 🐧🍿 🐧🍿
+</div>
+
+<script>
+
+function toggle(id){
+    document.getElementById("happySub").style.display="none";
+    document.getElementById("cuteSub").style.display="none";
+    document.getElementById(id).style.display="flex";
+}
+
+function show(type){
+
+    const map = {
+        chuot:"https://i.pinimg.com/originals/12/af/05/12af055ae2e3384b204d192b4f835cca.gif",
+        meo:"https://i.pinimg.com/originals/88/14/9b/88149b0400750578f4d07d9bc3fb0fee.gif",
+        pc:"https://i.pinimg.com/originals/5a/16/67/5a1667f28d2de3604694756cd09c256d.gif",
+        sleep:"https://i.pinimg.com/originals/7a/88/08/7a88086fd97befdf12cd9969cb8cbdb9.gif"
+    };
+
+    document.getElementById("menu").style.display="none";
+    document.getElementById("view").style.display="flex";
+    document.getElementById("gif").src = map[type];
+}
+
+function back(){
+    document.getElementById("view").style.display="none";
+    document.getElementById("menu").style.display="flex";
+}
+
+</script>
+
+</body>
+</html>
